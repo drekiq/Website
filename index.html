@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayFinder – Travel Booking & TripEase AI Ad Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #1a1a1a;
+    }
+
+    /* Top Navigation */
+    header {
+      background-color: #003580;
+      color: #ffffff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: #ffb700;
+    }
+
+    .demo-btn {
+      background-color: #ffb700;
+      color: #00224f;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .demo-btn:hover {
+      background-color: #ffc933;
+    }
+
+    /* Search Bar Hero */
+    .hero {
+      background-color: #003580;
+      color: white;
+      padding: 20px 24px 48px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .search-box {
+      max-width: 900px;
+      margin: -26px auto 24px;
+      background: #ffb700;
+      padding: 6px;
+      border-radius: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .search-box button {
+      background-color: #006ce4;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto 40px;
+      padding: 0 16px;
+    }
+
+    /* Top Banner Ad Slot (TripEase) */
+    .banner-ad {
+      background: linear-gradient(135deg, #0b1026, #1e2952);
+      border: 1px solid #38bdf8;
+      color: white;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(11, 16, 38, 0.18);
+    }
+
+    .banner-ad .ad-tag {
+      background: #38bdf8;
+      color: #0b1026;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    .banner-ad h3 {
+      font-size: 17px;
+      margin-bottom: 3px;
+    }
+
+    .banner-ad p {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .banner-ad a {
+      background: #38bdf8;
+      color: #0b1026;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* Listing Cards */
+    .card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 16px;
+      border: 1px solid #e0e0e0;
+      flex-wrap: wrap;
+    }
+
+    .card.sponsored {
+      border: 2px solid #7000ff;
+      background-color: #faf7ff;
+    }
+
+    .card-img {
+      width: 200px;
+      height: 140px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #0b1026, #1e2952);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 18px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .card-img.hotel-thumb {
+      background: linear-gradient(135deg, #003580, #006ce4);
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .sponsored-badge {
+      display: inline-block;
+      background: #ede9fe;
+      color: #6d28d9;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      color: #006ce4;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-loc {
+      font-size: 13px;
+      color: #595959;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #333333;
+      line-height: 1.45;
+    }
+
+    .card-price-box {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 135px;
+    }
+
+    .rating {
+      background: #003580;
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 8px;
+      border-radius: 6px 6px 6px 0;
+      align-self: flex-end;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 800;
+      color: #1a1a1a;
+    }
+
+    .price small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: #666;
+    }
+
+    .book-btn {
+      margin-top: 8px;
+      background: #006ce4;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 13px;
+    }
+
+    .book-btn.ai-btn {
+      background: #7000ff;
+    }
+
+    /* Pop-Up Modal Ad (TripEase) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 16, 38, 0.78);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #10162f;
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      max-width: 440px;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.25s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .modal-banner {
+      background: linear-gradient(135deg, #7000ff, #006ce4);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px 20px;
+    }
+
+    .modal-banner span {
+      background: #38bdf8;
+      color: #0b1026;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .modal-banner h2 {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .modal-content {
+      padding: 22px;
+      text-align: center;
+    }
+
+    .modal-content h3 {
+      font-size: 17px;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+
+    .modal-content p {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .pill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .pill-tags span {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .modal-cta {
+      display: inline-block;
+      width: 100%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      color: #0b1026;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .modal-cta:hover {
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">Stay<span>Finder</span> <small style="font-weight:400;font-size:12px;">(Booking &amp; Ad Demo)</small></div>
+    <button class="demo-btn" onclick="openAdModal()">Trigger TripEase Pop-Up</button>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Find your next Philippine getaway</h1>
+    <p>Compare stays across Palawan, Boracay, Cebu, Bohol, and Siargao</p>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-box">
+    <input type="text" id="destInput" value="El Nido, Palawan" placeholder="Where are you going?" />
+    <input type="text" value="Dec 18 – Dec 21" />
+    <input type="text" value="₱8,000 Total Budget" />
+    <button onclick="openAdModal()">Search</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <!-- 1. Top Banner Ad (Redirects to TripEase AI) -->
+    <div class="banner-ad">
+      <div>
+        <span class="ad-tag">Sponsored AI Travel Partner</span>
+        <h3>Your next adventure. Planned with ease.</h3>
+        <p>Tell <strong>TripEase AI</strong> where you want to go, your budget, and what you love—get a day-by-day Philippine plan in seconds.</p>
+      </div>
+      <a href="https://tripease.github.io/TripEase/" target="_blank" rel="noopener">Open TripEase AI →</a>
+    </div>
+
+    <!-- 2. Sponsored Partner Card (Redirects to TripEase AI) -->
+    <div class="card sponsored">
+      <div class="card-img">
